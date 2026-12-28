@@ -3,7 +3,7 @@
 ### [SOURCE](https://egzamin-informatyk.pl/arkusze-praktyczne-inf03-ee09-e14-programowanie-bazy-danych/)
 
 - [ ] [[INF.03 - 2026 - styczeń - zad. 12 (js)]]
-- [x] [[INF.03 - 2026 - styczeń - zad. 11 (php)]]
+- [ ] [[INF.03 - 2026 - styczeń - zad. 11 (php)]]
 - [ ] [[INF.03 - 2026 - styczeń - zad. 10 (php)]]
 - [ ] [[INF.03 - 2026 - styczeń - zad. 09 (js)]]
 - [ ] [[INF.03 - 2026 - styczeń - zad. 08 (php)]]
