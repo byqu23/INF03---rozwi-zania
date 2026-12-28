@@ -1,3 +1,14 @@
+<?php
+$conn = mysqli_connect("localhost","inf03","inf03pass","szkolenia") or die;
+$zap1 = "SELECT kod, nazwa, cena FROM kursy ORDER BY cena ASC;";
+$zap2 = "SELECT nazwa FROM kursy;";
+
+
+$res1 =mysqli_query($conn, $zap1) or die(mysqli_error($conn));
+$res2 = mysqli_query($conn, $zap2) or die(mysqli_error($conn));
+
+?>
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -18,7 +29,14 @@
         </tr>
         <?php
         //skrypt 1
-
+            foreach($res1 as $row1) {
+            echo"<tr>";    
+            echo "<td>".$row1["kod"]."</td>";
+            echo "<td>".$row1["nazwa"]."</trd";
+            echo "<td>".$row1["cena"]."</td>";
+            
+            echo"/<tr>";    
+            };
         ?>
     </table>
     </section>
@@ -26,17 +44,36 @@
         <h2>Zapisy na kursy</h2>
             <form  method="post">
                 <label for="imie">Imię</label>
-                <input type="text" name="Imie" id="">
+                <input type="text" name="imie" id="">
                  <label for="">Nazwisko</label>
-                 <input type="text" name="" id="">                   
+                 <input type="text" name="nazwisko" id="">                   
                  <label for="">Wiek</label>
-                 <input type="number" name="" id="">   
+                 <input type="number" name="wiek" id="">   
                  <label for="">Rodzaj kursu</label>
-                 <!-- lista rozwijana z skrypu 2 -->
-                  <input type="submit" value="Dodaj dane">
-                  <!-- cos tu skrypt 3 odpala jebane gówno -->
-            </form>
+                 <select name="lista" >
+                     <!-- lista rozwijana z skrypu 2 -->
+                    <!-- option -->
+                        <?php
+                            foreach($res2 as $row2) {
+                                echo "<option>".$row2["nazwa"]."</option>";
+                            }  
 
+
+
+                         ?>
+                 </select>
+                  <input type="submit" value="Dodaj dane">
+                </form>
+                <!-- cos tu skrypt 3 odpala jebane gówno -->
+                    <?php 
+                         if(isset($_POST["imie"])){
+                            echo"1";
+                         }
+                         else {
+                            echo"2";
+                         }                            
+                  
+                   ?>     
 
     </section>
 </main>
@@ -45,3 +82,7 @@
     </footer>
 </body>
 </html>
+
+<?php 
+mysqli_close($conn)
+?>
