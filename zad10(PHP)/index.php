@@ -1,19 +1,16 @@
 <?php
-$conn = mysqli_connect("localhost","inf03","inf03pass","szkolenia") or die;
+$conn = mysqli_connect("localhost", "inf03", "inf03pass", "szkolenia") or die("Błąd połączenia");
+
 $zap1 = "SELECT kod, nazwa, cena FROM kursy ORDER BY cena ASC;";
 $zap2 = "SELECT nazwa FROM kursy;";
 
-
-$res1 =mysqli_query($conn, $zap1) or die(mysqli_error($conn));
-$res2 = mysqli_query($conn, $zap2) or die(mysqli_error($conn));
-
+$res1 = mysqli_query($conn, $zap1);
+$res2 = mysqli_query($conn, $zap2);
 ?>
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Szkolenia i kursy</title>
     <link rel="stylesheet" href="styl.css">
 </head>
@@ -21,68 +18,74 @@ $res2 = mysqli_query($conn, $zap2) or die(mysqli_error($conn));
     <header>
         <h1>SZKOLENIA</h1>
     </header>
-<main>
-    <section id= "lewa">
-    <table>
-        <tr>
-            <td>Kurs</td> <td>Nazwa</td> <td>Cena</td>
-        </tr>
-        <?php
-        //skrypt 1
-            foreach($res1 as $row1) {
-            echo"<tr>";    
-            echo "<td>".$row1["kod"]."</td>";
-            echo "<td>".$row1["nazwa"]."</trd";
-            echo "<td>".$row1["cena"]."</td>";
-            
-            echo"/<tr>";    
-            };
-        ?>
-    </table>
-    </section>
-    <section id="prawa">
-        <h2>Zapisy na kursy</h2>
-            <form  method="post">
-                <label for="imie">Imię</label>
-                <input type="text" name="imie" id="">
-                 <label for="">Nazwisko</label>
-                 <input type="text" name="nazwisko" id="">                   
-                 <label for="">Wiek</label>
-                 <input type="number" name="wiek" id="">   
-                 <label for="">Rodzaj kursu</label>
-                 <select name="lista" >
-                     <!-- lista rozwijana z skrypu 2 -->
-                    <!-- option -->
-                        <?php
-                            foreach($res2 as $row2) {
-                                echo "<option>".$row2["nazwa"]."</option>";
-                            }  
 
+    <main>
+        <section id="lewa">
+            <table>
+                <tr>
+                    <th>Kurs</th>
+                    <th>Nazwa</th>
+                    <th>Cena</th>
+                </tr>
+                <?php
+                while ($row = mysqli_fetch_array($res1)) {
+                    echo "<tr>";
+                    echo "<td><img src='" . $row["kod"] . ".jpg' alt='kurs'></td>";
+                    echo "<td>" . $row["nazwa"] . "</td>";
+                    echo "<td>" . $row["cena"] . "</td>";
+                    echo "</tr>";
+                }
+                ?>
+            </table>
+        </section>
 
+        <section id="prawa">
+            <h2>Zapisy na kursy</h2>
+            <form method="post">
+                <label for="imie">Imię</label><br>
+                <input type="text" name="imie" id="imie"><br>
 
-                         ?>
-                 </select>
-                  <input type="submit" value="Dodaj dane">
-                </form>
-                <!-- cos tu skrypt 3 odpala jebane gówno -->
-                    <?php 
-                         if(isset($_POST["imie"])){
-                            echo"1";
-                         }
-                         else {
-                            echo"2";
-                         }                            
-                  
-                   ?>     
+                <label for="nazwisko">Nazwisko</label><br>
+                <input type="text" name="nazwisko" id="nazwisko"><br>
 
-    </section>
-</main>
+                <label for="wiek">Wiek</label><br>
+                <input type="number" name="wiek" id="wiek"><br>
+
+                <label for="kurs">Rodzaj kursu</label><br>
+                <select name="kurs" id="kurs">
+                    <?php
+                    while ($row = mysqli_fetch_array($res2)) {
+                        echo "<option>" . $row["nazwa"] . "</option>";
+                    }
+                    ?>
+                </select><br>
+
+                <input type="submit" value="Dodaj dane">
+            </form>
+
+            <?php
+            if (isset($_POST["imie"])) {
+                $imie = $_POST["imie"];
+                $nazwisko = $_POST["nazwisko"];
+                $wiek = $_POST["wiek"];
+
+                if ($imie == "" || $nazwisko == "" || $wiek == "") {
+                    echo "<p>Wprowadź wszystkie dane</p>";
+                } else {
+                    $zap3 = "INSERT INTO uczestnicy VALUES (NULL, '$imie', '$nazwisko', '$wiek');";
+                    mysqli_query($conn, $zap3);
+                    echo "<p>Dane uczestnika $imie $nazwisko zostały dodane</p>";
+                }
+            }
+            ?>
+        </section>
+    </main>
+
     <footer>
-    <p>Stronę wykonał:Bartosz Kaczorek</p>
+        <p>Stronę wykonał: 00000000000</p>
     </footer>
 </body>
 </html>
-
-<?php 
-mysqli_close($conn)
+<?php
+mysqli_close($conn);
 ?>
